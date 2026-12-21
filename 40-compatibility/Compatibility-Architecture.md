@@ -8,7 +8,7 @@ Compatibility is optional and lives in a separate Fabric mod:
 | Mod ID | `curiosfabric-compat` |
 | Package | `dev.arakiel.curiosfabric.compat` |
 | Dependency | `curiosfabric` |
-| Source trees | `compat1.20.1/`, `compat1.21.1/` |
+| Source trees | `compat1.20.1/`, `compat1.21.1/`, `compat26.1.2/` |
 
 Installing only `curiosfabric` must leave native slots, inventories, data packs, commands, events,
 and rendering functional.
@@ -16,6 +16,8 @@ and rendering functional.
 ## What the bridges do
 
 ### Accessories
+
+Available in the 1.20.1 and 1.21.1 compat builds.
 
 Reads Accessories' final loaded slot model and contributes it to Curios Fabric.
 
@@ -26,12 +28,18 @@ Reads Accessories' final loaded slot model and contributes it to Curios Fabric.
 
 ### Trinkets
 
-Reads Trinkets' registered groups and slots.
+Available in all maintained compat builds. The 26.1.2 build targets Trinkets 4.
 
 - Preserves the original group/path for matching and renderer lookup.
 - Mirrors entity assignments and item behavior.
 - Relates Trinkets tags to native Curios Fabric tags.
 - Delegates rendering to Trinkets' renderer when available.
+- On 26.1.2, reads global definitions from Trinkets' slot loader, reads entity bindings from its
+  entity slot loader, bridges Trinkets 4 data components and callbacks, and exposes Curios storage
+  as a live `TrinketAttachment`.
+- Global Trinkets slot definitions are mirrored independently of entity assignments; an entity
+  receives a slot only when Trinkets' entity data binds it to that entity type.
+- Disables Trinkets' own inventory UI and dynamic menu slots while Curios Fabric owns the screen.
 
 ### Forge Curios / NeoForge Curios
 
@@ -41,6 +49,8 @@ The module name depends on the target version:
 |---|---|
 | 1.20.1 | Forge Curios |
 | 1.21.1 | NeoForge Curios |
+
+This module is not present in the Trinkets-only 26.1.2 compat build.
 
 This is the only bridge that registers upstream data directories:
 
@@ -80,16 +90,17 @@ curiosfabric:<slot> item tags
 Use Curios Fabric Compat when:
 
 - running an unmodified upstream add-on;
-- consuming upstream Curios helper classes;
-- retaining slots or items registered by Accessories or Trinkets;
-- loading an unmodified upstream Curios data pack.
+- consuming upstream Curios helper classes on 1.20.1 or 1.21.1;
+- retaining slots or items registered by an available bridge (Accessories on 1.20.1/1.21.1,
+  Trinkets on all maintained versions);
+- loading an unmodified upstream Curios data pack on 1.20.1 or 1.21.1.
 
 Do not compile new native integrations against bridge implementation classes.
 
 ## Version rule
 
-Never swap the two compat jars or copy bridge sources across versions. Upstream APIs, helper
-signatures, optional types, and Minecraft classes differ.
+Never swap compat jars or copy bridge sources across versions. Upstream APIs, helper signatures,
+optional types, and Minecraft classes differ, and the module set itself is version-specific.
 
 ## Related pages
 

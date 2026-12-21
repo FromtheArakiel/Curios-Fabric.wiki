@@ -56,6 +56,8 @@ data/curiosfabric/tags/items/examplemod_focus.json
 data/curiosfabric/tags/item/examplemod_focus.json
 ```
 
+26.1.2 uses the same `tags/item` path and `curiosfabric:*` tag namespace.
+
 Content:
 
 ```json
@@ -93,5 +95,33 @@ After reloading resources:
 ```
 
 Check that `examplemod_focus` appears with source `curiosfabric`.
+
+## Equip trigger
+
+Place this content in an advancement file for your Minecraft version:
+
+```text
+1.20.1: data/examplemod/advancements/examplemod_equip_focus.json
+1.21.1 and 26.1.2: data/examplemod/advancement/examplemod_equip_focus.json
+```
+
+```json
+{
+  "criteria": {
+    "first_focus": {
+      "trigger": "curiosfabric:equip_curio",
+      "conditions": {
+        "curiosfabric:slot": {
+          "slots": ["examplemod_focus"],
+          "index": { "min": 0, "max": 0 }
+        }
+      }
+    }
+  }
+}
+```
+
+`index` is optional. The old `curios:slot` field is no longer recognized. All maintained versions
+can produce the same criterion with `CuriosTriggers.equip()`.
 
 See [Create a custom slot](Create-a-Custom-Slot) for a walkthrough of each file.

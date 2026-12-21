@@ -103,6 +103,40 @@ List<Component> lines = new CuriosTooltip()
     .build();
 ```
 
+## Advancement trigger
+
+`CuriosTriggers.equip()` creates a real criterion backed by `EquipCurioTrigger`:
+
+```java
+Criterion<? extends CriterionTriggerInstance> criterion =
+    CuriosTriggers.equip()
+        .withItem(ItemPredicate.Builder.item().of(MyItems.FOCUS))
+        .withSlot(SlotPredicate.Builder.slot().of("ring"))
+        .build();
+```
+
+Omitted item, location, or slot filters remain optional in the generated trigger instance. The
+slot predicate uses the `curiosfabric:slot` JSON field:
+
+```json
+{
+  "criteria": {
+    "first_ring": {
+      "trigger": "curiosfabric:equip_curio",
+      "conditions": {
+        "curiosfabric:slot": {
+          "slots": ["ring"],
+          "index": { "min": 0, "max": 0 }
+        }
+      }
+    }
+  }
+}
+```
+
+Omit `index` to match every slot index for the listed identifiers. `curios:slot` is no longer
+recognized.
+
 ## Related guide
 
 - [Render a curio on the player](Render-a-Curio-on-the-Player)

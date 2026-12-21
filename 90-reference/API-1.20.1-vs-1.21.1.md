@@ -87,3 +87,5 @@ CuriosApi.addModifier(
 6. Update handler imports and any `OptionalInt` order logic.
 
 See [Port from upstream Curios](Port-from-Upstream-Curios) for the full migration flow.
+
+For the next version transition, see [API 1.21.1 vs 26.1.2](API-1.21.1-vs-26.1.2).

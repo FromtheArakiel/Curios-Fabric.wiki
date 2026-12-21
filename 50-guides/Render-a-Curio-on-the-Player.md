@@ -2,7 +2,9 @@
 
 ## 1. Implement the renderer
 
-Implement `ICurioRenderer`:
+## 1.20.1 and 1.21.1
+
+Implement `ICurioRenderer` with the buffer-based signature:
 
 ```java
 @Override
@@ -47,7 +49,7 @@ CuriosRendererRegistry.register(
 
 Call this from client initialization, not common initialization.
 
-## 3. Follow the model
+## 3. Follow the model on 1.20.1 and 1.21.1
 
 `ICurioRenderer` provides:
 
@@ -67,6 +69,26 @@ If the renderer needs server-controlled visual state:
 - read it in `readSyncData`.
 
 Persistent gameplay state belongs in item data, not sync-only data.
+
+## 26.1.2 renderer
+
+26.1.2 uses Minecraft's render-state and `SubmitNodeCollector` pipeline instead of the old
+`MultiBufferSource` render signature. Registration is unchanged:
+
+```java
+CuriosRendererRegistry.register(
+    MyItems.FOCUS,
+    FocusRenderer::new
+);
+```
+
+Implement `ICurioRenderer.HumanoidRender` for humanoid model rendering. It supplies default model
+submission, foil handling, humanoid animation setup, and first-person hand rendering. The relevant
+callback inputs include the render state, `SubmitNodeCollector`, render-layer parent, renderer
+context, partial tick, and animation age.
+
+See [Events and rendering in 26.1.2](API-26.1.2-Events-and-Rendering) for the current method
+signatures and model example.
 
 ## Checklist
 

@@ -8,4 +8,5 @@
 ### Other sections
 
 - [API 1.21.1](API-1.21.1-Overview)
+- [API 26.1.2](API-26.1.2-Overview)
 - [Data packs](Data-Pack-Overview)

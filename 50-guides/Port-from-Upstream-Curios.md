@@ -19,7 +19,8 @@ data/<namespace>/curiosfabric/slots
 data/<namespace>/curiosfabric/entities
 ```
 
-Core Curios Fabric does not scan the upstream directory.
+Core Curios Fabric does not scan the upstream directory. The 1.20.1 and 1.21.1 compat builds can
+read it through their Curios-family bridges; the Trinkets-only 26.1.2 compat build does not.
 
 ## 2. Move item tags
 
@@ -35,6 +36,7 @@ Use the correct directory:
 ```text
 1.20.1: tags/items
 1.21.1: tags/item
+26.1.2: tags/item
 ```
 
 ## 3. Change Java packages
@@ -81,6 +83,14 @@ Optional<ICurio> behavior =
 - `ADD_VALUE`, `ADD_MULTIPLIED_BASE`, `ADD_MULTIPLIED_TOTAL`;
 - `CurioAttributeModifiers` component.
 
+### 26.1.2
+
+- `Identifier` identity;
+- `ADD_VALUE`, `ADD_MULTIPLIED_BASE`, `ADD_MULTIPLIED_TOTAL`;
+- `curiosfabric:attribute_modifiers` component;
+- `CuriosDataComponents` and `CurioAttributeModifiers` from `api`;
+- slot-capacity loot attributes use `curiosfabric:<slot>`.
+
 ## 6. Update events
 
 1.20.1:
@@ -99,25 +109,31 @@ CuriosEventBus.register(CurioCanEquipEvent.class, event ->
 );
 ```
 
+26.1.2 uses the same Curios event names, but `TriState` is `net.minecraft.util.TriState` and the
+listener registration returns a Gemini `Subscription`.
+
 Use the bus import matching the version:
 
 - 1.20.1: `common.event.CuriosEventBus`
 - 1.21.1: `api.event.CuriosEventBus`
+- 26.1.2: `api.event.CuriosEventBus` (Gemini-backed)
 
 ## 7. Prefer data for slots
 
 Port slot and entity definitions to `curiosfabric/` JSON or `CuriosDataProvider`.
 
-On 1.21.1, code registration is also available through the `curiosfabric` entrypoint, but data
-remains easier to inspect and reload.
+On 1.21.1, code registration is also available through the `curiosfabric` entrypoint. 26.1.2 has
+no public entrypoint; use data packs, `CuriosDataProvider`, and `CuriosSlotTypes.registerPredicate`.
 
 ## 8. Decide whether compatibility is actually needed
 
 Use `curiosfabric-compat` when:
 
-- an unmodified add-on calls upstream Curios classes;
-- an upstream data pack must remain untouched;
-- Accessories or Trinkets already registered the slots and items.
+- an unmodified add-on calls upstream Curios classes and the target version includes that bridge
+  (1.20.1 or 1.21.1);
+- an upstream `curios/` data pack must remain untouched on 1.20.1 or 1.21.1;
+- Accessories or Trinkets already registered the slots and items on a version that includes the
+  matching bridge.
 
 Do not depend on bridge implementation classes in a newly ported native mod.
 

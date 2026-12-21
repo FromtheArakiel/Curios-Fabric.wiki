@@ -9,6 +9,7 @@ For slot `examplemod_focus`:
 ```text
 1.20.1: data/curiosfabric/tags/items/examplemod_focus.json
 1.21.1: data/curiosfabric/tags/item/examplemod_focus.json
+26.1.2: data/curiosfabric/tags/item/examplemod_focus.json
 ```
 
 Example:
@@ -51,7 +52,7 @@ Multiple validators are ORed:
 
 ## Custom validator
 
-Register a predicate when eligibility depends on stack data:
+On 1.20.1 and 1.21.1, register a predicate when eligibility depends on stack data:
 
 ```java
 ResourceLocation id =
@@ -59,6 +60,18 @@ ResourceLocation id =
 
 CuriosApi.registerCurioPredicate(id, result ->
     result.stack().hasFoil());
+```
+
+On 26.1.2, slot validity uses a `SlotContext` plus stack predicate:
+
+```java
+Identifier id =
+    Identifier.fromNamespaceAndPath("examplemod", "charged_focus");
+
+CuriosSlotTypes.registerPredicate(
+    id,
+    (slotContext, stack) -> stack.hasFoil()
+);
 ```
 
 Reference `examplemod:charged_focus` from slot JSON.

@@ -11,6 +11,7 @@
 
 - [API 1.20.1](API-1.20.1-Overview)
 - [API 1.21.1](API-1.21.1-Overview)
+- [API 26.1.2](API-26.1.2-Overview)
 
 ### Data packs
 
@@ -34,9 +35,11 @@
 - [Render a curio on the player](Render-a-Curio-on-the-Player)
 - [Port from upstream Curios](Port-from-Upstream-Curios)
 - [Commands and player interface](Commands-and-Player-Interface)
+- [Configuration](Configuration)
 - [Troubleshooting](Troubleshooting)
 
 ### Reference
 
 - [API differences](API-1.20.1-vs-1.21.1)
+- [26.1.2 API changes](API-1.21.1-vs-26.1.2)
 - [Known limitations](Known-Limitations)

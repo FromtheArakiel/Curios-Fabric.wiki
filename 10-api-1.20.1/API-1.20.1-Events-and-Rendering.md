@@ -96,17 +96,38 @@ List<Component> lines = new CuriosTooltip()
     .build();
 ```
 
-`CuriosTriggers.equip()` builds advancement criteria for the
-`curiosfabric:equip_curio` trigger. Provide item, location, and slot predicates:
+`CuriosTriggers.equip()` builds a real `EquipCurioTrigger.Instance` for the
+`curiosfabric:equip_curio` trigger:
 
 ```java
 CriterionTriggerInstance criterion =
     CuriosTriggers.equip()
         .withItem(ItemPredicate.Builder.item().of(MyItems.FOCUS))
-        .withLocation(LocationPredicate.Builder.location())
         .withSlot(SlotPredicate.Builder.slot().of("ring"))
         .build();
 ```
+
+Omitted item or location filters are represented by their `ANY` predicates. The slot condition is
+serialized under the `curiosfabric:slot` JSON field:
+
+```json
+{
+  "criteria": {
+    "first_ring": {
+      "trigger": "curiosfabric:equip_curio",
+      "conditions": {
+        "curiosfabric:slot": {
+          "slots": ["ring"],
+          "index": { "min": 0, "max": 0 }
+        }
+      }
+    }
+  }
+}
+```
+
+`slots` matches slot identifiers. `index` is optional; omitting it accepts every index of the listed
+slot types. The pre-rename `curios:slot` field is not read.
 
 ## Related guide
 

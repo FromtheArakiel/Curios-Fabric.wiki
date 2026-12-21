@@ -32,7 +32,7 @@ Curios Fabric:
 
 1. places native slots before compatibility-source slots;
 2. sorts explicit `order` values;
-3. on 1.21.1 places slots with no explicit order after explicitly ordered slots;
+3. on 1.21.1 and 26.1.2 places slots with no explicit order after explicitly ordered slots;
 4. breaks ties by identifier.
 
 To make placement stable across versions, set `order` explicitly.

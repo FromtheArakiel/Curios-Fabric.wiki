@@ -42,7 +42,7 @@ Meanings:
 
 ## Replace an equipped item
 
-Both versions support:
+All maintained versions support:
 
 ```mcfunction
 /curiosfabric replace <slot> <index> <player> with <item> [count]
@@ -51,7 +51,8 @@ Both versions support:
 `<index>` is zero-based. This replaces the exact functional stack and does not merge like a
 shift-click.
 
-1.20.1 additionally supports source-copy branches:
+1.20.1 additionally supports source-copy branches. They are not present in the 1.21.1 or 26.1.2
+command tree:
 
 ```mcfunction
 /curiosfabric replace <slot> <index> <player> from block <pos> <sourceSlot> [modifier]

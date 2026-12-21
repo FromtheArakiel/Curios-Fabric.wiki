@@ -10,7 +10,15 @@ keep its familiar upstream name without adding bridge-specific code to the core.
 | Native Curios Fabric | `curiosfabric.identifier.<mapping-id>` |
 | Forge/NeoForge Curios | `curios.identifier.<mapping-id>` |
 | Accessories | Resolved through Accessories translation keys |
-| Trinkets | Resolved from the original group/path |
+| Trinkets | `trinkets.slot.<group>.<slot>` from the original path |
+
+When a Trinkets default path is merged into an existing Curios default slot, the slot keeps the
+Curios source and uses its Curios name key. For example, `head/hat` and `head/face` both map to the
+Curios `head` slot, so that slot uses the Curios `head` translation rather than either Trinkets
+name.
+
+Trinkets slots that remain custom, such as `feet/shoes` and `feet/aglet`, keep their original
+group/path and resolve keys such as `trinkets.slot.feet.shoes` and `trinkets.slot.feet.aglet`.
 
 For a native slot:
 
@@ -25,8 +33,8 @@ The slot's runtime identifier may be prefixed for compatibility, while its mappi
 the original semantic name. For example, an Accessories slot can have runtime ID
 `accessories_custom_name` while still resolving its upstream display name.
 
-The `accessories_` prefix is for uniqueness and storage. Players should see a translated name, not
-the raw prefixed key.
+On versions that include the Accessories bridge, the `accessories_` prefix is for uniqueness and
+storage. Players should see a translated name, not the raw prefixed key.
 
 ## When a name is missing
 

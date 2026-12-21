@@ -4,6 +4,22 @@ Use slot modifiers to add or remove capacity without directly resizing the stack
 
 ## From an equipped item
 
+### 26.1.2
+
+```java
+Identifier id =
+    Identifier.fromNamespaceAndPath("examplemod", "focus_extra_ring");
+
+CuriosApi.addSlotModifier(
+    stack,
+    "ring",
+    id,
+    1.0,
+    AttributeModifier.Operation.ADD_VALUE,
+    "examplemod_focus"
+);
+```
+
 ### 1.21.1
 
 ```java
@@ -40,6 +56,17 @@ CuriosApi.addSlotModifier(
 The first slot ID is the capacity being changed. The last slot ID is where the item must be worn.
 
 ## From gameplay code
+
+26.1.2:
+
+```java
+inventory.addTransientSlotModifier(
+    "ring",
+    Identifier.fromNamespaceAndPath("examplemod", "ritual_bonus"),
+    2.0,
+    AttributeModifier.Operation.ADD_VALUE
+);
+```
 
 1.21.1:
 

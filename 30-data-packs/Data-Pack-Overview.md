@@ -29,8 +29,9 @@ data/examplemod/curiosfabric/slots/examplemod_focus.json  # native
 data/examplemod/curios/slots/charm.json                   # compat module only
 ```
 
-The separate `curiosfabric-compat` mod registers upstream `curios/` directories for its
-Forge/NeoForge Curios bridge.
+The separate compat mod registers upstream `curios/` directories only when its build includes the
+Forge/NeoForge Curios bridge, currently the 1.20.1 and 1.21.1 builds. The 26.1.2 compat build is
+Trinkets-only and reads Trinkets' own data layout instead.
 
 ## Quick start
 
@@ -46,3 +47,4 @@ Java mods can generate the same files with:
 
 - [1.20.1 CuriosDataProvider](API-1.20.1-Data-Generation)
 - [1.21.1 CuriosDataProvider](API-1.21.1-Data-Generation)
+- [26.1.2 CuriosDataProvider](API-26.1.2-Data-Generation)

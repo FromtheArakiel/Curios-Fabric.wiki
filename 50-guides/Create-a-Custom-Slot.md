@@ -86,6 +86,7 @@ Tag `examplemod:focus`:
 ```text
 1.20.1: data/curiosfabric/tags/items/examplemod_focus.json
 1.21.1: data/curiosfabric/tags/item/examplemod_focus.json
+26.1.2: data/curiosfabric/tags/item/examplemod_focus.json
 ```
 
 ```json

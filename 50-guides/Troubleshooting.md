@@ -12,7 +12,9 @@ Check:
 4. Do `fabric:load_conditions` pass?
 5. Does `/curiosfabric list` show it?
 
-An upstream path under `curios/slots/` is ignored unless Curios Fabric Compat is installed.
+An upstream path under `curios/slots/` is ignored unless the version's compat build includes the
+Forge/NeoForge Curios bridge. That applies to 1.20.1 and 1.21.1, not the Trinkets-only 26.1.2
+compat build.
 
 ## Player does not receive the slot
 
@@ -27,7 +29,8 @@ data/<namespace>/curiosfabric/entities/<file>.json
 - `replace: true` is not clearing other definitions.
 - The file's conditions pass.
 
-Avoid `#entity_tag` references in current builds; use direct entity IDs.
+On 1.20.1 and 1.21.1, avoid `#entity_tag` references because the current parser passes the leading
+`#` to resource-location parsing. Use direct entity IDs there. This is fixed in 26.1.2.
 
 ## Item will not equip
 
@@ -35,12 +38,13 @@ Check in this order:
 
 1. the slot has `curiosfabric:tag` or the intended custom validator;
 2. the item is in `curiosfabric:<slot>` or `curiosfabric:curio`;
-3. the tag uses `tags/items` on 1.20.1 and `tags/item` on 1.21.1;
+3. the tag uses `tags/items` on 1.20.1 and `tags/item` on 1.21.1/26.1.2;
 4. the custom validator passes;
 5. `ICurioItem.canEquip` passes;
 6. no equip event denies it.
 
-If the item is from Accessories, Trinkets, or upstream Curios, check the matching compat bridge.
+If the item is from Accessories, Trinkets, or upstream Curios, check the matching version-specific
+compat bridge. In 26.1.2, only Trinkets is bridged.
 
 ## Item goes into the wrong slot
 
@@ -115,6 +119,24 @@ Check:
 
 If the issue disappears without `curiosfabric-compat`, it is a bridge issue rather than a native
 slot/inventory issue.
+
+## Advancement trigger does not fire
+
+Check that the trigger ID is `curiosfabric:equip_curio` and that the slot predicate is stored under
+`curiosfabric:slot`:
+
+```json
+{
+  "trigger": "curiosfabric:equip_curio",
+  "conditions": {
+    "curiosfabric:slot": {
+      "slots": ["ring"]
+    }
+  }
+}
+```
+
+The pre-rename `curios:slot` field is no longer recognized on 1.20.1, 1.21.1, or 26.1.2.
 
 ## Reporting an issue
 

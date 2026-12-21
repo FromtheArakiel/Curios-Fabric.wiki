@@ -10,6 +10,7 @@ For slot `ring`, create:
 ```text
 1.20.1: data/curiosfabric/tags/items/ring.json
 1.21.1: data/curiosfabric/tags/item/ring.json
+26.1.2: data/curiosfabric/tags/item/ring.json
 ```
 
 ```json
@@ -42,12 +43,26 @@ Repeat that content in both `ring.json` and `charm.json`.
 
 ## 3. Use a custom validator for stack data
 
+1.20.1 and 1.21.1:
+
 ```java
 ResourceLocation id =
     ResourceLocation.fromNamespaceAndPath("examplemod", "charged_focus");
 
 CuriosApi.registerCurioPredicate(id, result ->
     result.stack().hasFoil());
+```
+
+26.1.2:
+
+```java
+Identifier id =
+    Identifier.fromNamespaceAndPath("examplemod", "charged_focus");
+
+CuriosSlotTypes.registerPredicate(
+    id,
+    (slotContext, stack) -> stack.hasFoil()
+);
 ```
 
 Reference it in slot JSON:

@@ -76,13 +76,16 @@ Multiple validators use OR semantics.
 
 ## Native and external sources
 
-Native definitions use the `curiosfabric` namespace. Compatibility providers can contribute mirrored slots whose original definitions belong to Accessories, Trinkets, or upstream Curios data.
+Native definitions use the `curiosfabric` namespace. Depending on the Minecraft version,
+compatibility providers can contribute mirrored slots whose original definitions belong to
+Accessories, Trinkets, or upstream Curios data. The 26.1.2 compat build currently provides the
+Trinkets bridge only.
 
 The core consumes source-agnostic slot and entity models; compatibility details live in separate bridge modules.
 
 ## Inventory storage backend
 
-Both maintained versions store per-entity Curios inventory state through Gemini's entity-component
+All maintained versions store per-entity Curios inventory state through Gemini's entity-component
 API under the component key:
 
 ```text
@@ -93,6 +96,9 @@ curiosfabric:inventory
 `gemini:components-entity` entry point. `CuriosCapability` and `CuriosApi` are the public access
 facades over that storage; callers do not need to construct or register Gemini components
 themselves.
+
+On 26.1.2, `CuriosCapability` also registers real Gemini capability providers. The capability IDs
+are `curiosfabric:inventory`, `curiosfabric:item_handler`, and `curiosfabric:item`.
 
 ## Logical side
 
