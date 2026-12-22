@@ -43,3 +43,9 @@
 - [API differences](API-1.20.1-vs-1.21.1)
 - [26.1.2 API changes](API-1.21.1-vs-26.1.2)
 - [Known limitations](Known-Limitations)
+
+### Project
+
+- [Wiki License](License)
+- [Core License](https://github.com/FromtheArakiel/Curios-Fabric/blob/1.21.1/COPYING.LESSER)
+- [Compat License](https://github.com/FromtheArakiel/Curios-Fabric/blob/compat/1.21.1/LICENSE)
