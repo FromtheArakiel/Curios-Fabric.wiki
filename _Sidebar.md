@@ -44,7 +44,7 @@
 - [26.1.2 API changes](API-1.21.1-vs-26.1.2)
 - [Known limitations](Known-Limitations)
 
-### Project
+### Project License
 
 - [Wiki License](License)
 - [Core License](https://github.com/FromtheArakiel/Curios-Fabric/blob/1.21.1/COPYING.LESSER)
