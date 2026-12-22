@@ -31,11 +31,14 @@ On 1.20.1 and 1.21.1, `copySlot(newId, sourceId)` and `copyEntities(newId, sourc
 source builder instance. Use `createSlot`/`createEntities` when generated files must be configured
 independently. 26.1.2 deep-copies the mutable builder state.
 
-## `modifySlots` is not a data-pack override
+## Entrypoint location and `modifySlots`
 
-On 1.21.1, `modifySlots` applies to builders created during the entrypoint create phase. To
-combine with a data-pack-defined slot, use the normal data-pack merge rules. 26.1.2 does not expose
-that public entrypoint or extension API.
+`modifySlots` applies to builders created during the entrypoint create phase; it is not a
+data-pack override. Use normal data-pack merge rules for JSON-defined slots.
+
+26.1.2 has no `CuriosEntrypoint` in the public `api` tree. The Fabric lifecycle adapter is
+`dev.arakiel.curiosfabric.common.extension.CuriosEntrypoint`; public slot presentation interfaces
+remain available in `api.extensions`.
 
 ## Command parity
 

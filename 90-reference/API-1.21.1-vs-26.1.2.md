@@ -22,8 +22,21 @@ source migration, not a recompile.
 | Advancement slot condition | `curiosfabric:slot` | `curiosfabric:slot` |
 | Loot function | `common.util` | `api.common.loot.SetCurioAttributesFunction` |
 | Renderer input | buffers and model parameters | `SubmitNodeCollector` and entity render state |
-| Slot entrypoint | public `CuriosEntrypoint` | no public 1.21-style entrypoint |
-| Slot extensions | `api.extensions` | no public 1.21-style extension API |
+| Slot entrypoint | public API-tree `CuriosEntrypoint` | no API-tree entrypoint; Fabric adapter is in `common.extension` |
+| Slot extensions | `api.extensions` | `api.extensions` with Fabric-specific registration lifecycle |
+
+## Platform substitutions
+
+The 26.1.2 public API aligns with NeoForge Curios at the class and method level where the
+underlying platform allows it. The intentional substitutions are:
+
+| NeoForge Curios 26.1.2 | Curios Fabric 26.1.2 |
+|---|---|
+| NeoForge `IItemHandler` / `IItemHandlerModifiable` | `api.type.inventory.IItemHandler` / `IItemHandlerModifiable` |
+| NeoForge event superclasses and mod bus | `CuriosEventBus`, `ICuriosEvent`, `ICancellableCuriosEvent` |
+| NeoForge `ICondition` | Fabric `ResourceCondition` |
+| NeoForge capability handles | Gemini `CapabilityKey` and capability providers |
+| NeoForge `ValueIOSerializable` | Explicit serialization methods on the Curios interfaces |
 
 ## Inventory migration
 
@@ -89,7 +102,9 @@ Subscription subscription = CuriosEventBus.register(
 4. Move modifier code to `CuriosDataComponents` and `CurioAttributeModifiers`.
 5. Rename change-event listeners to `CurioChangeEvent.Item` or `.State`.
 6. Update renderers to render-state and `SubmitNodeCollector` APIs.
-7. Replace public slot entrypoints/extensions with data packs, providers, and slot predicates.
+7. Replace API-tree slot entrypoints with data packs, providers, and slot predicates. Slot
+   extensions remain in `api.extensions`; on Fabric their lifecycle adapter lives in
+   `common.extension.CuriosEntrypoint`.
 8. Keep native data under `curiosfabric/` and tags under `curiosfabric:*`.
 
 ## See also

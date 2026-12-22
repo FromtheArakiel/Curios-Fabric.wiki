@@ -41,6 +41,13 @@ Common events:
 | `DropRulesEvent` / `CurioDropsEvent` | Change death-drop handling |
 | `SlotModifiersUpdatedEvent` | React to slot-capacity changes |
 
+## Slot extensions
+
+The public extension types remain in `api.extensions`: `ICurioSlotExtension` and
+`RegisterCuriosExtensionsEvent`. On Fabric, register extension implementations during the
+`curiosfabric` lifecycle entrypoint so they are available before Curios builds its runtime slot
+registry.
+
 Modifier events build a `CurioAttributeModifiers` result:
 
 ```java
@@ -106,6 +113,11 @@ CuriosRendererRegistry.register(
 26.1.2 rendering is state-based. `ICurioRenderer` receives the current stack, `SlotContext`, pose,
 `SubmitNodeCollector`, light, render state, render-layer parent, renderer context, partial tick,
 and animation age.
+
+For source compatibility with older NeoForge Curios renderers, the deprecated `MultiBufferSource`
+overload is still present. The new `SubmitNodeCollector` overload delegates to it by default, so
+old implementations continue to run while new renderers should use the collector overload or
+`ModelRender` / `HumanoidRender`.
 
 For model-based curio rendering, implement `ICurioRenderer.HumanoidRender` or `ModelRender`:
 

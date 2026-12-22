@@ -21,9 +21,9 @@
 | Public event bus | Facade in `common.event` | `api.event.CuriosEventBus` | Gemini-backed `api.event.CuriosEventBus` |
 | Capability identity | Static Fabric helpers | Static Fabric helpers | Real Gemini capabilities under `curiosfabric:*` |
 | Item-handler interfaces | `common.inventory` | `api.type.inventory` | `api.type.inventory` |
-| Public slot entrypoint | Not part of API tree | `CuriosEntrypoint` | Not part of public API |
+| Slot entrypoint location | Not part of API tree | `CuriosEntrypoint` | `common.extension.CuriosEntrypoint` |
 | Slot registration | JSON/config/compat paths | JSON or `CuriosEntrypoint` | JSON or `CuriosDataProvider` |
-| Slot extensions | API types not exposed | `api.extensions` | No 1.21-style public extension API |
+| Slot extensions | API types not exposed | `api.extensions` | `api.extensions` with Fabric lifecycle registration |
 
 > [!WARNING]
 > Do not mix API examples across Minecraft versions. Package names can match while signatures,

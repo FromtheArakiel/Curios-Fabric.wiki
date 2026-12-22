@@ -14,6 +14,10 @@ dev.arakiel.curiosfabric.api.type
 dev.arakiel.curiosfabric.api.event
 dev.arakiel.curiosfabric.api.client
 dev.arakiel.curiosfabric.api.common
+dev.arakiel.curiosfabric.api.common.inventory
+dev.arakiel.curiosfabric.api.common.loot
+dev.arakiel.curiosfabric.api.common.slot
+dev.arakiel.curiosfabric.api.extensions
 ```
 
 Typical entry points:
@@ -80,8 +84,10 @@ Place it at:
 data/examplemod/curiosfabric/slots/examplemod_focus.json
 ```
 
-26.1.2 no longer exposes the 1.21.1 public `CuriosEntrypoint` API. Use data generation or JSON for
-slot definitions.
+26.1.2 has no `CuriosEntrypoint` in the public `api` tree. Use data generation or JSON for ordinary
+slot definitions. The Fabric lifecycle adapter remains available as
+`dev.arakiel.curiosfabric.common.extension.CuriosEntrypoint`; slot presentation extensions remain
+public under `api.extensions`.
 
 ## Built-in validators
 

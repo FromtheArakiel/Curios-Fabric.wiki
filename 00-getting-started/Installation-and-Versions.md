@@ -51,9 +51,11 @@ The entrypoint can create slots, modify slots, and register slot extensions. See
 
 ### 26.1.2
 
-The 26.1.2 core has no public `CuriosEntrypoint`. Define slots and entity assignments with JSON or
-`CuriosDataProvider`, and register item-validity predicates with `CuriosSlotTypes.registerPredicate`.
-See [API 26.1.2 overview](API-26.1.2-Overview).
+The 26.1.2 core has no `CuriosEntrypoint` in the public `api` tree. Define slots and entity
+assignments with JSON or `CuriosDataProvider`, register item-validity predicates with
+`CuriosSlotTypes.registerPredicate`, and use `api.extensions` for slot presentation behavior.
+The Fabric lifecycle adapter remains at `common.extension.CuriosEntrypoint`. See
+[API 26.1.2 overview](API-26.1.2-Overview).
 
 ## Compatibility installation
 

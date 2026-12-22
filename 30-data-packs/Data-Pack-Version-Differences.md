@@ -19,7 +19,7 @@ data/<namespace>/curiosfabric/entities
 | Loot function class | `common.util.SetCurioAttributesFunction` | same package | `api.common.loot.SetCurioAttributesFunction` |
 | Loot slot-capacity attribute | `curios:<slot>` | `curios:<slot>` | `curiosfabric:<slot>` |
 | Slot registration from code | JSON/config/compat paths | JSON or `CuriosEntrypoint` | JSON or `CuriosDataProvider` |
-| Slot presentation extensions | Not exposed | `ICurioSlotExtension` | No 1.21-style public extension API |
+| Slot presentation extensions | Not exposed | `ICurioSlotExtension` | `ICurioSlotExtension` in `api.extensions`; Fabric registration lifecycle differs |
 
 ## Slot order
 

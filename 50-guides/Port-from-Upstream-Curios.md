@@ -122,8 +122,11 @@ Use the bus import matching the version:
 
 Port slot and entity definitions to `curiosfabric/` JSON or `CuriosDataProvider`.
 
-On 1.21.1, code registration is also available through the `curiosfabric` entrypoint. 26.1.2 has
-no public entrypoint; use data packs, `CuriosDataProvider`, and `CuriosSlotTypes.registerPredicate`.
+On 1.21.1, code registration is available through the public `CuriosEntrypoint`. 26.1.2 removes it
+from the `api` tree; prefer data packs, `CuriosDataProvider`, and
+`CuriosSlotTypes.registerPredicate`. The Fabric-specific lifecycle adapter remains at
+`common.extension.CuriosEntrypoint`, and slot presentation extensions remain under
+`api.extensions`.
 
 ## 8. Decide whether compatibility is actually needed
 

@@ -53,6 +53,10 @@ addEntity / addEntities
 Use `CuriosResources.resource(...)` for project-owned identifiers. For example,
 `CuriosResources.resource("tag")` returns `curiosfabric:tag`.
 
+`operation(String)` accepts the slot-data merge operation `"ADD"` or `"SET"`. It intentionally does
+not take `AttributeModifier.Operation`; that enum describes attribute calculations, while slot data
+describes how slot capacity is merged.
+
 Use `addEntity(EntityType<?>...)` or `addEntities(TagKey<EntityType<?>>...)` to embed default entity
 coverage in a slot entry. Separate entity files remain easier to inspect and override.
 
