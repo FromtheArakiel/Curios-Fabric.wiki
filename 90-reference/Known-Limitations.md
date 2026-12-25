@@ -19,12 +19,6 @@ installed. That bridge exists in the 1.20.1 and 1.21.1 compat builds; 26.1.2 com
 `validators: []` does not disable validation. The slot falls back to
 `curiosfabric:tag`. Use `curiosfabric:all` for an unrestricted slot.
 
-## Entity tag references may be rejected on 1.20.1 and 1.21.1
-
-Entity JSON has an intended `#namespace:tag` form, but those builds pass the leading `#` to
-`ResourceLocation` parsing. Use direct entity IDs such as `minecraft:player` there. 26.1.2 strips
-the prefix and supports entity tags.
-
 ## Data-provider copy helpers share builders on 1.20.1 and 1.21.1
 
 On 1.20.1 and 1.21.1, `copySlot(newId, sourceId)` and `copyEntities(newId, sourceId)` reuse the
